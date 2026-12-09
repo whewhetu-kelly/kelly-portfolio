@@ -818,3 +818,46 @@ projects.push({
     '/projects/lead-automation/logs sheet.png'
   ]
 });
+
+projects.push({
+  id: 'ai-email-assistant-n8n',
+  type: 'workflow',
+  title: 'AI-Powered Email Management and Assistant',
+  shortDescription: 'An n8n workflow that reads incoming Gmail, classifies and summarizes each email with Gemini, drafts a reply and sends it only after a human approves.',
+  description: 'A working prototype built with n8n. It watches a Gmail inbox, classifies each email with Gemini, extracts the key details, flags urgent messages and drafts a reply. Nothing is sent to a customer until a human approves, edits or rejects the draft. Tested across 16 scenarios, including AI failures, invalid AI output, rejection and a failed send.',
+  status: 'Completed',
+  category: 'Automation',
+  image: '/projects/ai-email-assistant/workflow waiting.png',
+  technologies: [
+    'n8n',
+    'Gemini API',
+    'Gmail',
+    'Google Sheets',
+    'JavaScript',
+    'Prompt Engineering'
+  ],
+  github: 'https://github.com/whewhetu-kelly/n8n-ai-email-assistant',
+  features: [
+    'Classifies each email by category and priority and returns structured JSON',
+    'Summarizes the email, extracts key details and lists missing information',
+    'Drafts a reply and sends nothing until a human approves, edits or rejects it',
+    'Alerts the owner for High priority emails, complaints and support requests',
+    'Skips emails already processed, using the Gmail message ID',
+    'Validates every AI field, and invalid output is recorded as failed and never marked as processed',
+    'Sends the AI only the sender name, subject and cleaned body, never the sender email address',
+    'Flags spam without deleting anything and logs every failure to an error sheet'
+  ],
+  problem: 'Teams lose time reading, sorting and replying to a busy inbox, and urgent or unhappy customers can be missed. Fully automatic AI replies are risky, because a wrong promise sent to a customer is hard to undo.',
+  solution: 'Built an n8n workflow that cleans each incoming email, checks it was not already processed, and asks Gemini for a structured classification and a reply draft. Every field is validated before anything is saved. Urgent emails trigger an alert, and the draft goes to a human by email, so a reply is sent in the same thread only after approval.',
+  architecture: 'A Gmail trigger starts the workflow. Code nodes clean the email, check for duplicates against a Google Sheet and validate the AI output. Gemini returns structured JSON, and routing then sends spam and general mail to a log, alerts the owner for urgent messages and sends the draft to a human through an approval email. The reply is sent only after approval, and every result is saved to Google Sheets.',
+  challenges: 'Real testing found a misconfigured save node that broke the empty email case, plus a deliberately wrong model name and a real Gemini capacity error. Each failure is recorded as failed and never as processed, so the email can be run again. Known limits: it runs only while the laptop and n8n are on, free tier errors are not retried automatically, and a Gmail login failure was not tested.',
+  screenshots: [
+    '/projects/ai-email-assistant/client email.png',
+    '/projects/ai-email-assistant/workflow waiting.png',
+    '/projects/ai-email-assistant/approval email.jpeg',
+    '/projects/ai-email-assistant/autmated response.png',
+    '/projects/ai-email-assistant/received email.jpeg',
+    '/projects/ai-email-assistant/execution suceed.png',
+    '/projects/ai-email-assistant/google sheet.png'
+  ]
+});
