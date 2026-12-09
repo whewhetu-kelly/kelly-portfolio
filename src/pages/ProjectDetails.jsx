@@ -20,7 +20,7 @@ export default function ProjectDetails() {
       <div className="flex items-center justify-center min-h-screen pt-24 pb-16">
         <div className="text-center">
           <h1 className="mb-4 text-2xl font-bold text-slate-900 dark:text-white">Project Not Found</h1>
-          <Link to="/projects" className="text-primary-500 hover:underline">
+          <Link to={project?.type === 'workflow' ? '/workflows' : '/projects'} className="text-primary-500 hover:underline">
             Back to Projects
           </Link>
         </div>
@@ -238,11 +238,11 @@ export default function ProjectDetails() {
         {/* Next Project */}
         <div className="flex items-center justify-between pt-8 border-t border-slate-200 dark:border-slate-800">
           <Link
-            to="/projects"
+            to={project?.type === 'workflow' ? '/workflows' : '/projects'}
             className="flex items-center gap-2 transition-colors text-slate-500 dark:text-slate-400 hover:text-primary-500"
           >
             <BsArrowLeft className="w-5 h-5" />
-            All Projects
+            {project.type === 'workflow' ? 'All Workflow Projects' : 'All Software Projects'}
           </Link>
         </div>
       </div>

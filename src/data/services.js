@@ -22,8 +22,8 @@ export const services = [
   },
   {
     id: 'ai-solutions',
-    title: 'AI Powered Solutions',
-    description: 'AI-powered applications integrating modern AI models for intelligent document analysis, automation, chat interfaces, and decision support.',
+    title: 'AI & Workflow Automation',
+    description: 'AI-powered applications integrating modern AI models for intelligent document analysis, chat interfaces, decision support, and workflow automation with n8n.',
     icon: 'BsRobot',
     color: 'from-orange-500 to-amber-400',
   },

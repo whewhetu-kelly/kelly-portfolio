@@ -773,3 +773,48 @@ liveDemo: 'https://event-discovery.great-site.net/',
 ];
 
 export const getProjectById = (id) => projects.find(p => p.id === id);
+
+
+
+projects.push({
+  id: 'lead-collection-system-n8n',
+  type: 'workflow',
+  title: 'Automated Lead Collection and Management System',
+  shortDescription: 'An n8n workflow that captures leads from a web form, validates them, blocks duplicates, scores them by budget, saves them to Google Sheets and emails the business owner.',
+  description: 'A business workflow automation built with n8n. A customer submits an inquiry through a responsive HTML form. The workflow cleans and validates the data, checks saved leads for a duplicate by email or phone, categorizes the lead as Hot, Warm or Cold by budget, stores it in Google Sheets, emails the owner and records every result in a processing log. Tested with invalid input, duplicates, a failed email and a lost connection.',
+  status: 'Completed',
+  category: 'Automation',
+  image: '/projects/lead-automation/editor workflow.png',
+  technologies: [
+    'n8n',
+    'JavaScript',
+    'HTML',
+    'CSS',
+    'Google Sheets',
+    'Gmail',
+    'Webhooks',
+    'OAuth 2.0'
+  ],
+  github: 'https://github.com/whewhetu-kelly/n8n-lead-collection-system',
+  features: [
+    'Responsive web form with client-side validation and clear error messages',
+    'Server-side validation with specific error replies',
+    'Email and phone cleanup, with Nigerian numbers converted to the 234 format',
+    'Duplicate detection by email or phone without overwriting existing leads',
+    'Hot, Warm and Cold lead scoring by budget',
+    'Formatted email notification to the business owner',
+    'Processing log for created, duplicate and rejected submissions',
+    'A failed email never hides a saved lead'
+  ],
+  problem: 'Many businesses receive inquiries through forms and messages and copy the details by hand. Leads get lost, follow-ups are forgotten, and the same customer is entered twice.',
+  solution: 'Built an n8n workflow that receives each form submission through a webhook, cleans and validates it, checks existing leads for duplicates, scores the lead, saves it to Google Sheets, emails the owner and logs the result. Every customer gets a clear reply, including when the details are invalid or already on file.',
+  architecture: 'An HTML form posts JSON to an n8n webhook. Code nodes handle validation and duplicate detection, Google Sheets nodes read and store leads and logs, and a Gmail node sends the owner notification. Replies are sent before the log step, so logging can never delay the customer. Credentials stay inside n8n and never appear in the form.',
+  challenges: 'Testing found that the duplicate reply failed with invalid JSON, which was fixed by sending the reply as text. It also showed that 2 submissions arriving within seconds can both pass the duplicate check, because Google Sheets works as a prototype database but is not built for simultaneous users. This is documented in the repository, and the next version moves to a database with unique constraints.',
+  screenshots: [
+    '/projects/lead-automation/editor workflow.png',
+    '/projects/lead-automation/form data.png',
+    '/projects/lead-automation/email notification.jpeg',
+    '/projects/lead-automation/leads sheet.png',
+    '/projects/lead-automation/logs sheet.png'
+  ]
+});

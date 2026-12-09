@@ -8,7 +8,7 @@ const navLinks = [
   { path: '/', label: 'Home' },
   { path: '/about', label: 'About' },
   { path: '/services', label: 'Services' },
-  { path: '/projects', label: 'Projects' },
+  { path: '/projects', label: 'Software Projects' }, { path: '/workflows', label: 'Workflow Projects' },
   { path: '/contact', label: 'Contact' },
 ]
 
@@ -51,7 +51,7 @@ export default function Navbar() {
           </Link>
 
           {/* Desktop Nav */}
-          <div className="items-center hidden gap-1 md:flex">
+          <div className="items-center hidden gap-1 lg:flex">
             {navLinks.map((link) => (
               <Link
                 key={link.path}
@@ -83,7 +83,7 @@ export default function Navbar() {
           {/* Mobile Toggle */}
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="p-2 transition-colors rounded-lg md:hidden text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
+            className="p-2 transition-colors rounded-lg lg:hidden text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
           >
             {isOpen ? <HiX className="w-6 h-6" /> : <HiMenu className="w-6 h-6" />}
           </button>
@@ -98,7 +98,7 @@ export default function Navbar() {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.3 }}
-            className="border-t md:hidden bg-white/95 dark:bg-dark/95 backdrop-blur-xl border-slate-200 dark:border-slate-800"
+            className="border-t lg:hidden bg-white/95 dark:bg-dark/95 backdrop-blur-xl border-slate-200 dark:border-slate-800"
           >
             <div className="px-4 py-4 space-y-1">
               {navLinks.map((link) => (

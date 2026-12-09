@@ -74,7 +74,9 @@ export const skillCategories = [
       { name: 'Vercel', level: 85, icon: 'SiVercel' },
       { name: 'VS Code', level: 95, icon: 'VscCode' },
       { name: 'XAMPP', level: 95, icon: 'BsServer' },
-      { name: 'Figma', level: 70, icon: 'FaFigma' },
+      { name: 'Figma', level: 70, icon: 'FaFigma' }, 
+	{ name: 'n8n', level: 65, icon: 'BsPlug' }, 
+	{ name: 'Workflow Automation', level: 70, icon: 'BsDiagram3' },
     ]
   }
 ];

@@ -47,7 +47,7 @@ const serviceDetails = {
     process: ['Analysis', 'Planning', 'Coding', 'Testing', 'Optimization', 'Handover']
   },
   'ai-solutions': {
-    features: ['NLP Integration', 'Machine Learning', 'Chatbots', 'Data Analysis', 'Recommendation Systems', 'Automation'],
+    features: ['NLP Integration', 'Machine Learning', 'Chatbots', 'Data Analysis', 'Recommendation Systems', 'Workflow Automation'],
     process: ['Data Collection', 'Model Training', 'Integration', 'Testing', 'Deployment', 'Iteration']
   },
   'cybersecurity': {

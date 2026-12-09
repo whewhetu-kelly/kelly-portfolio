@@ -6,14 +6,14 @@ const socialLinks = [
   { icon: BsGithub, href: 'https://github.com/whewhetu-kelly', label: 'GitHub' },
   { icon: BsLinkedin, href: 'https://www.linkedin.com/in/kelly-whewhetu-66a541329', label: 'LinkedIn' },
   { icon: BsTwitter, href: 'https://twitter.com/@kelly_sharpman', label: 'Twitter' },
-  { icon: BsEnvelope, href: 'mailto:whewhetukelly70@email.com', label: 'Work Email' },
+  { icon: BsEnvelope, href: 'mailto:whewhetukelly70@gmail.com', label: 'Work Email' },
 ]
 
 const quickLinks = [
   { path: '/', label: 'Home' },
   { path: '/about', label: 'About' },
   { path: '/services', label: 'Services' },
-  { path: '/projects', label: 'Projects' },
+  { path: '/projects', label: 'Software Projects' }, { path: '/workflows', label: 'Workflow Projects' },
   { path: '/contact', label: 'Contact' },
 ]
 

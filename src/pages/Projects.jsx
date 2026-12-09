@@ -6,12 +6,12 @@ import { BsSearch, BsGrid, BsList } from 'react-icons/bs'
 
 const categories = ['All', 'Artificial Intelligence', 'Cybersecurity', 'Web Application', 'Business', 'Education', 'Election Management']
 
-export default function Projects() {
+export default function Projects({ type = 'software' }) {
   const [selectedCategory, setSelectedCategory] = useState('All')
   const [searchQuery, setSearchQuery] = useState('')
   const [viewMode, setViewMode] = useState('grid')
 
-  const filteredProjects = projects.filter((project) => {
+  const filteredProjects = projects.filter((project) => (project.type || 'software') === type).filter((project) => {
     const matchesCategory = selectedCategory === 'All' || project.category === selectedCategory
     const matchesSearch = project.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
       project.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -35,10 +35,10 @@ export default function Projects() {
           </span>
           <h1 className="mb-6 text-3xl font-bold font-display sm:text-4xl md:text-5xl text-slate-900 dark:text-white">
             All
-            <span className="gradient-text"> Projects</span>
+            <span className="gradient-text"> {type === 'workflow' ? 'Workflow Projects' : 'Software Projects'}</span>
           </h1>
           <p className="text-lg text-slate-600 dark:text-slate-400">
-            A comprehensive collection of my work across various technologies and industries.
+            {type === 'workflow' ? 'Business automations built with n8n, from lead capture to notifications and logging.' : 'A comprehensive collection of my work across various technologies and industries.'}
           </p>
         </div>
 
@@ -83,7 +83,7 @@ export default function Projects() {
 
         {/* Category Filter */}
         <div className="flex flex-wrap gap-2 mb-8">
-          {categories.map((category) => (
+          {(type === 'workflow' ? [] : categories).map((category) => (
             <button
               key={category}
               onClick={() => setSelectedCategory(category)}

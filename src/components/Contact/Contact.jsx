@@ -6,7 +6,7 @@ import { BsEnvelope, BsGithub, BsLinkedin, BsArrowRight, BsCheckCircle } from 'r
 import { BsBriefcase } from 'react-icons/bs'
 
 const contactLinks = [
-  { icon: BsEnvelope, label: 'Work Email', value: 'whewhetukelly70@email.com', href: 'mailto:whewhetukelly70@email.com', color: 'from-red-500 to-pink-500' },
+  { icon: BsEnvelope, label: 'Work Email', value: 'whewhetukelly70@gmail.com', href: 'mailto:whewhetukelly70@gmail.com', color: 'from-red-500 to-pink-500' },
   { icon: BsGithub, label: 'GitHub', value: '@whewhetu-kelly', href: 'https://github.com/whewhetu-kelly', color: 'from-slate-700 to-slate-900' },
   { icon: BsLinkedin, label: 'LinkedIn', value: 'Whewhetu Kelly', href: 'https://www.linkedin.com/in/kelly-whewhetu-66a541329', color: 'from-blue-600 to-blue-800' },
   { icon: BsBriefcase, label: 'Upwork', value: 'Top Rated', href: 'https://www.upwork.com/freelancers/~01cc93a11f52fbc3c7', color: 'from-green-500 to-emerald-600' },
@@ -136,7 +136,7 @@ export default function Contact() {
                     value={formState.email}
                     onChange={(e) => setFormState({ ...formState, email: e.target.value })}
                     className="w-full px-4 py-3 transition-all bg-white border rounded-xl dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary-500/50 focus:border-primary-500"
-                    placeholder="whewhetukelly70@email.com"
+                    placeholder="whewhetukelly70@gmail.com"
                     required
                   />
                 </div>
