@@ -38,7 +38,8 @@ function App() {
       <AnimatePresence mode="wait">
         <Routes location={location} key={location.pathname}>
           <Route path="/" element={<Home />} />
-          <Route path="/projects" element={<Projects type="software" />} /><Route path="/workflows" element={<Projects type="workflow" />} />} />} />} />} />} />} />} />
+          <Route path="/projects" element={<Projects type="software" />} />
+          <Route path="/workflows" element={<Projects type="workflow" />} />
           <Route path="/projects/:id" element={<ProjectDetails />} />
           <Route path="/services" element={<Services />} />
           <Route path="/about" element={<About />} />
